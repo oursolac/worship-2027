@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>2027 찬양팀 앱</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- 1번 페이지: 일정 관리 -->
+      <div id="page-schedule" class="page active">
+        
+        <div class="sticky-top">
+          <div class="header-area">
+            <div class="header-title-wrap" onclick="toggleScheduleView()" style="cursor: pointer;">
+              <h2 id="main-header-title">🗓️ 주간 스케줄</h2>
+            </div>
+            <span id="main-header-date" class="header-sub-date">계산 중...</span>
+          </div>
+          <div class="swipe-dots">
+            <span class="dot active" id="dot-0"></span><span class="dot" id="dot-1"></span>
+          </div>
+        </div>
+
+        <div class="swipe-container" id="schedule-swipe-area">
+          
+          <!-- 슬라이드 1: 주간 스케줄 -->
+          <div class="swipe-slide" id="slide-weekly">
+            
+            <div style="background: #f0f2f5; padding: 12px; border-radius: 8px; margin-bottom: 15px; text-align: center; color: #555; font-size: 13px;">
+              💡 <b>제목을 클릭</b>하여 악보를 다운로드 할 수 있습니다.
+            </div>
+
+            <!-- 이번 주 -->
+            <div class="card theme-blue" style="overflow: hidden; padding-bottom: 0;">
+              <h3 id="this-week-title" style="padding-bottom: 10px; margin-bottom: 10px;">이번 주 찬양 콘티</h3>
+              <ul id="this-week-song-list" class="list-group" style="margin-bottom: 20px;"><li class="empty-msg" style="color:rgba(255,255,255,0.8);">불러오는 중...</li></ul>
+              
+              <div id="yt-this-week-container" style="margin: 0 -20px 0 -20px; padding: 20px; background: #ffffff; display: none;">
+                <div id="yt-this-week"></div>
+              </div>
+            </div>
+
+            <div style="height:1px; background-color:#ddd; margin: 25px 15px 25px 15px;"></div>
+
+            <!-- 다음 주 -->
+            <div class="card theme-blue" style="background:#3949ab; overflow: hidden; padding-bottom: 0;">
+              <h3 id="next-week-title" style="border-bottom-color:rgba(255,255,255,0.2); padding-bottom: 10px; margin-bottom: 10px;">다음 주 찬양 콘티</h3>
+              <ul id="next-week-song-list" class="list-group" style="margin-bottom: 20px;"><li class="empty-msg" style="color:rgba(255,255,255,0.8);">불러오는 중...</li></ul>
+              
+              <div id="yt-next-week-container" style="margin: 0 -20px 0 -20px; padding: 20px; background: #ffffff; display: none;">
+                <div id="yt-next-week"></div>
+              </div>
+            </div>
+            
+          </div>
+
+          <!-- 슬라이드 2: 월간 스케줄 -->
+          <div class="swipe-slide" id="slide-monthly">
+            <div class="card" id="calendar-section">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <button onclick="changeMonth(-1)" style="background:none; border:none; font-size:20px; color:#555; cursor:pointer; padding:0 10px;">◀</button>
+                <h3 style="border:none; margin:0; font-size:18px;" id="calendar-month-title">2027년 1월</h3>
+                <button onclick="changeMonth(1)" style="background:none; border:none; font-size:20px; color:#555; cursor:pointer; padding:0 10px;">▶</button>
+              </div>
+              <div id="calendar-container"></div>
+              <div style="font-size:11px; color:#888; text-align:center; margin-top:10px;"><span style="color:#4caf50;">●</span> 월간 일정</div>
+            </div>
+
+            <div class="card theme-blue" id="section-special-setlist" style="overflow: hidden; padding-bottom: 0;">
+              <h3 style="display:flex; justify-content:space-between; align-items:center; border-bottom-color:rgba(255,255,255,0.2); padding-bottom: 10px; margin-bottom: 10px;">
+                <span><span id="monthly-special-title">1월</span> 특별 찬양</span>
+                <span style="font-size:13px; font-weight:bold; background:#ffca28; color:#333; padding:4px 10px; border-radius:12px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">담당: <span id="special-director">수련회</span></span>
+              </h3>
+              <ul id="monthly-song-list" class="list-group" style="margin-bottom: 20px;"><li class="empty-msg" style="color:rgba(255,255,255,0.8);">불러오는 중...</li></ul>
+              
+              <div id="yt-monthly-container" style="margin: 0 -20px 0 -20px; padding: 20px; background: #ffffff; display: none;">
+                <div id="yt-monthly"></div>
+              </div>
+            </div>
+
+            <div class="card theme-green" id="section-monthly-events">
+              <div class="card-header" style="border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom:10px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="border:none; margin:0; padding:0;">월간 일정</h3>
+                <button onclick="toggleEventInput()" style="background: white; color: #4caf50; border: none; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">일정 추가</button>
+              </div>
+              
+              <ul id="event-list" class="list-group"><li class="empty-msg" style="color:rgba(255,255,255,0.8);">등록된 일정이 없습니다.</li></ul>
+              
+              <div id="event-input-area" style="display:none; background:white; padding:15px; border-radius:8px; margin-top:10px;">
+                <div class="input-row"><input type="date" id="event-date" style="flex:1;"><select id="event-category" style="flex:1;"><option value="연습">🎸 연습</option><option value="행사">🎉 행사</option><option value="회의">🗣️ 회의</option></select></div>
+                <div class="input-row" style="margin-top:5px;"><input type="text" id="event-title" placeholder="내용을 입력하세요"><button onclick="addEventUI()" class="btn-secondary" style="background:#4caf50; color:white;">추가</button></div>
+              </div>
+            </div>
+          </div> 
+        </div> 
+      </div>
+
+      <!-- 2번 페이지: 악보 모음 -->
+      <div id="page-sheet-music" class="page">
+        <div class="sticky-header">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 style="margin:0; font-size:22px; color:#1a1a1a;">📂 악보 모음</h2>
+            <button onclick="openUploadModal()" style="background:#4a90e2; color:white; border:none; padding:8px 12px; border-radius:20px; font-weight:bold; font-size:13px; cursor:pointer; box-shadow:0 2px 5px rgba(0,0,0,0.1);">+ 새 악보 등록</button>
+          </div>
+          
+          <input type="text" id="search-input" class="full-width-input" placeholder="곡 제목으로 검색..." oninput="filterGallery()" style="margin-bottom:0; background:rgba(255,255,255,0.7); border:1px solid rgba(0,0,0,0.1); box-shadow:inset 0 1px 3px rgba(0,0,0,0.05);">
+          
+          <div class="filters-dropdown">
+            <div id="advanced-filters" class="advanced-filters">
+              <div style="padding: 12px 15px 15px 15px;">
+                <label style="font-size:12px; color:#555; display:block; margin-bottom:5px; font-weight:bold;">분위기 (다중선택)</label>
+                <div id="filter-mood" class="tag-group" style="margin-bottom:10px;">
+                  <span class="tag-btn" onclick="toggleFilterTag(this)">잔잔한</span><span class="tag-btn" onclick="toggleFilterTag(this)">극적인</span><span class="tag-btn" onclick="toggleFilterTag(this)">신나는</span><span class="tag-btn" onclick="toggleFilterTag(this)">재즈틱한</span><span class="tag-btn" onclick="toggleFilterTag(this)">슬픈</span>
+                </div>
+                <div style="display:flex; gap:10px;">
+                  <div style="flex:1;">
+                    <label style="font-size:12px; color:#555; display:block; margin-bottom:5px; font-weight:bold;">Key</label>
+                    <select id="filter-key" class="full-width-input" onchange="filterGallery()" style="margin:0; background:rgba(255,255,255,0.7); border:1px solid rgba(0,0,0,0.1);">
+                      <option value="">모든 Key</option><option value="C">C</option><option value="Db">Db / C#</option><option value="D">D</option><option value="Eb">Eb</option><option value="E">E</option><option value="F">F</option><option value="Gb">Gb / F#</option><option value="G">G</option><option value="Ab">Ab</option><option value="A">A</option><option value="Bb">Bb</option><option value="B">B</option>
+                    </select>
+                  </div>
+                  <div style="flex:1;">
+                    <label style="font-size:12px; color:#555; display:block; margin-bottom:5px; font-weight:bold;">종류</label>
+                    <select id="filter-type" class="full-width-input" onchange="filterGallery()" style="margin:0; background:rgba(255,255,255,0.7); border:1px solid rgba(0,0,0,0.1);"><option value="">모든 종류</option><option value="ccm">CCM</option><option value="찬양">찬양</option></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="gallery-container" class="list-container">
+          <p style="text-align:center; color:#999; margin-top:30px;">데이터를 불러오는 중입니다...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 악보 상세 뷰 페이지 -->
+    <div id="page-detail" class="detail-page">
+      <div class="detail-header">
+        <button onclick="closeDetail()" style="background:none; border:none; font-size:20px; cursor:pointer;">🔙</button>
+        <h2 id="detail-title" style="margin:0 0 0 10px; font-size:18px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">제목</h2>
+        <button onclick="showEditDetail()" style="background:none; border:none; font-size:15px; font-weight:bold; color:#4a90e2; cursor:pointer;">수정</button>
+      </div>
+      
+      <div class="detail-content">
+        <div id="detail-tags" style="margin-bottom:10px;"></div>
+        <div id="detail-memo-box" style="background:#f9f9f9; padding:12px; border-radius:8px; border:1px solid #eee; margin-bottom:15px; font-size:14px; color:#555; display:none;"></div>
+        
+        <div style="background:#eaf4ff; padding:15px; border-radius:8px; border:1px solid #cce3f9; margin-bottom:15px;">
+          <p style="margin:0 0 10px 0; font-size:13px; color:#3b76ad; font-weight:bold;">🎵 일반 찬양 콘티에 추가 (날짜 지정)</p>
+          <div class="input-row" style="margin-bottom:15px;">
+            <select id="detail-target-date" class="full-width-input" style="margin:0; flex:2;"></select>
+            <button onclick="addDetailToRegularSetlist()" class="btn-primary" style="flex:1; font-size:13px; padding:10px;">추가</button>
+          </div>
+          
+          <p style="margin:0 0 10px 0; font-size:13px; color:#3b76ad; font-weight:bold;">⭐ 특별 찬양 콘티에 추가 (월 지정)</p>
+          <div class="input-row">
+            <select id="detail-target-month" class="full-width-input" style="margin:0; flex:2;"></select>
+            <button onclick="addDetailToSpecialSetlist()" class="btn-primary" style="flex:1; font-size:13px; padding:10px; background:#ffca28; color:#333;">추가</button>
+          </div>
+        </div>
+
+        <div id="detail-youtube-box" style="margin-bottom:15px; display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-weight:bold; font-size:14px; color:#d32f2f;">📺 유튜브 레퍼런스</span>
+            <a id="detail-youtube-link" href="#" target="_blank" rel="noopener noreferrer" style="font-size:12px; color:#4a90e2; text-decoration:none; background:#f0f2f5; padding:4px 8px; border-radius:12px;">앱에서 열기 ↗</a>
+          </div>
+          <div class="youtube-container" id="detail-youtube-iframe-box"></div>
+        </div>
+
+        <div style="font-weight:bold; font-size:14px; color:#333; margin-bottom:8px;">📄 악보</div>
+        <div id="detail-viewer-box" style="display:flex; flex-direction:column; gap:10px; padding-bottom:50px;"></div>
+      </div>
+    </div>
+
+    <!-- 정보 수정 팝업 모달 -->
+    <div id="edit-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="document.getElementById('edit-modal').style.display='none'">×</span>
+        <h3 style="margin-top:0;">정보 수정</h3>
+        <input type="text" id="edit-title-input" placeholder="곡 제목" class="full-width-input" style="font-weight:bold;">
+        <label class="filter-label">분위기</label>
+        <div id="edit-mood" class="tag-group" style="margin-bottom:10px;">
+          <span class="tag-btn edit-tag" onclick="this.classList.toggle('active')">잔잔한</span><span class="tag-btn edit-tag" onclick="this.classList.toggle('active')">극적인</span><span class="tag-btn edit-tag" onclick="this.classList.toggle('active')">신나는</span><span class="tag-btn edit-tag" onclick="this.classList.toggle('active')">재즈틱한</span><span class="tag-btn edit-tag" onclick="this.classList.toggle('active')">슬픈</span>
+        </div>
+        <div class="input-row">
+          <select id="edit-key" class="full-width-input select-filter">
+             <option value="">Key</option><option value="C">C</option><option value="Db">Db / C#</option><option value="D">D</option><option value="Eb">Eb</option><option value="E">E</option><option value="F">F</option><option value="Gb">Gb / F#</option><option value="G">G</option><option value="Ab">Ab</option><option value="A">A</option><option value="Bb">Bb</option><option value="B">B</option>
+          </select>
+          <select id="edit-type" class="full-width-input select-filter"><option value="">종류</option><option value="ccm">CCM</option><option value="찬양">찬양</option></select>
+        </div>
+        <input type="text" id="edit-youtube" placeholder="유튜브 링크 주소 (선택)" class="full-width-input" style="margin-top:10px;">
+        <textarea id="edit-memo" placeholder="관련 메모를 적어주세요 (선택)" class="full-width-input" style="height:60px; font-family:inherit; margin-top:10px;"></textarea>
+        <button class="btn-primary" style="margin-top:10px;" id="save-tag-btn" onclick="saveDetailEdit()">변경사항 저장</button>
+      </div>
+    </div>
+
+    <!-- 업로드 팝업 -->
+    <div id="upload-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="document.getElementById('upload-modal').style.display='none'">×</span>
+        <h3 style="margin-top:0;">새 악보 등록</h3>
+        <input type="text" id="sheet-title" placeholder="제목 (필수)" class="full-width-input" style="margin-bottom:15px; font-weight:bold;">
+        <div style="display:flex; gap:10px; margin-bottom:10px;">
+          <button onclick="document.getElementById('sheet-image-files').click()" class="btn-secondary" style="flex:1; padding:15px 0;">🖼️ 이미지 선택<br><span style="font-size:11px; font-weight:normal;">(여러 장 가능)</span></button>
+          <button onclick="document.getElementById('sheet-pdf-file').click()" class="btn-secondary" style="flex:1; padding:15px 0;">📄 PDF 선택<br><span style="font-size:11px; font-weight:normal;">(단일 파일)</span></button>
+        </div>
+        <input type="file" id="sheet-image-files" accept="image/*" multiple style="display:none;" onchange="updateFileLabel(this)">
+        <input type="file" id="sheet-pdf-file" accept="application/pdf" style="display:none;" onchange="updateFileLabel(this)">
+        <p id="file-label" style="font-size:13px; color:#4a90e2; text-align:center; margin-bottom:15px; font-weight:bold;">선택된 파일이 없습니다.</p>
+        <button onclick="uploadSheet()" class="btn-primary" id="upload-btn">서버에 업로드하기</button>
+      </div>
+    </div>
+
+    <!-- 콘티 악보 다운로드 팝업 -->
+    <div id="setlist-sheet-modal" class="modal">
+      <div class="modal-content" style="text-align:center; padding:20px 15px; background:#f9f9f9;">
+        <span class="close-modal" onclick="document.getElementById('setlist-sheet-modal').style.display='none'">×</span>
+        <h3 id="setlist-sheet-title" style="margin-top:0; border-bottom:1px solid #ddd; padding-bottom:10px;">악보 보기</h3>
+        <p style="font-size:13px; color:#4a90e2; margin-bottom:15px; font-weight:bold;">👆 이미지를 터치하면 즉시 다운로드됩니다.</p>
+        <div id="setlist-sheet-content" style="max-height:60vh; overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <!-- 콘티 꾹 누르기 모달 -->
+    <div id="action-modal" class="modal">
+      <div class="modal-content" style="text-align:center; padding:25px 20px; border-radius:16px;">
+        <h3 id="action-title" style="margin-top:0; font-size:18px; color:#333; margin-bottom:20px;">곡 이름</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button class="btn-primary" style="background:#4a90e2; padding:15px; font-size:15px;" onclick="openMiniDB()">새로운 악보로 변경</button>
+          <button class="btn-primary" style="background:#e53935; padding:15px; font-size:15px;" onclick="confirmDeleteSong()">이 곡 삭제하기</button>
+          <button class="btn-secondary" style="padding:15px; font-size:15px; margin-top:5px;" onclick="closeActionModal()">취소</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 미니 DB 검색창 -->
+    <div id="minidb-modal" class="modal">
+      <div class="modal-content" style="display:flex; flex-direction:column; max-height:80vh; padding:20px;">
+        <span class="close-modal" onclick="document.getElementById('minidb-modal').style.display='none'">×</span>
+        <h3 style="margin-top:0;">악보 검색 및 변경</h3>
+        <input type="text" id="minidb-search" placeholder="곡 제목 검색..." oninput="filterMiniDB()" class="full-width-input" style="background:#f0f2f5;">
+        <div id="minidb-list" style="overflow-y:auto; flex:1; margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <!-- 일정 꾹 누르기 모달 -->
+    <div id="event-action-modal" class="modal">
+      <div class="modal-content" style="text-align:center; padding:25px 20px; border-radius:16px;">
+        <h3 id="event-action-title" style="margin-top:0; font-size:18px; color:#333; margin-bottom:20px;">일정</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button class="btn-primary" style="background:#4caf50; padding:15px; font-size:15px;" onclick="editEventPrompt()">이름 수정하기</button>
+          <button class="btn-primary" style="background:#e53935; padding:15px; font-size:15px;" onclick="confirmDeleteEvent()">일정 삭제하기</button>
+          <button class="btn-secondary" style="padding:15px; font-size:15px; margin-top:5px;" onclick="closeEventActionModal()">취소</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button onclick="switchPage('page-schedule')" class="nav-btn active-btn" id="btn-schedule">일정 관리</button>
+      <button onclick="switchPage('page-sheet-music')" class="nav-btn" id="btn-sheet-music">악보 모음</button>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>
